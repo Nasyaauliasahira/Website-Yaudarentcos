@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tentang Kami — YaudaRentCos</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --rose: #f2a7c3;
+        --rose-deep: #d4507a;
+        --rose-glow: #f472b6;
+        --noir: #0f0810;
+        --dark: #1a0d17;
+        --muted: #b07a94;
+        --gold: #e8c99a;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--noir);
+        color: #fff;
+        overflow-x: hidden;
+      }
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--noir);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--rose-deep);
+        border-radius: 2px;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.35;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        padding: 1.4rem 3rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: linear-gradient(
+          180deg,
+          rgba(15, 8, 16, 0.95) 0%,
+          rgba(15, 8, 16, 0) 100%
+        );
+        backdrop-filter: blur(12px);
+        transition: all 0.4s;
+      }
+      nav.scrolled {
+        background: rgba(15, 8, 16, 0.96);
+        border-bottom: 1px solid rgba(242, 167, 195, 0.12);
+        padding: 1rem 3rem;
+      }
+      .logo {
+        display:flex;
+        align-items:center;
+        gap:0.8rem;
+        text-decoration:none;
+        transition:opacity 0.3s;
+      }
+      .logo:hover{
+        opacity:0.8;
+      }
+      .logo img{
+        height:40px;
+        width:auto;
+      }
+      .logo-text{
+        font-family:"Cormorant Garamond",serif;
+        font-size:1.8rem;
+        font-weight:600;
+        letter-spacing:0.08em;
+        color:var(--rose);
+      }
+      .logo span {
+        font-style: italic;
+        color: var(--gold);
+      }
+      .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 0.78rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.65);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--rose);
+      }
+      .nav-cta {
+        font-size: 0.75rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        padding: 0.65rem 1.8rem;
+        background: transparent;
+        border: 1px solid var(--rose);
+        color: var(--rose);
+        border-radius: 50px;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+      .nav-cta:hover {
+        background: var(--rose);
+        color: var(--noir);
+      }
+      .nav-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+      }
+      .nav-toggle span {
+        width: 24px;
+        height: 1.5px;
+        background: var(--rose);
+        display: block;
+      }
+
+      /* PAGE HERO */
+      .page-hero {
+        padding: 12rem 2rem 5rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .page-hero-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 70% 60% at 50% 30%,
+            rgba(212, 80, 122, 0.16) 0%,
+            transparent 60%
+          ),
+          var(--noir);
+      }
+      .page-hero-content {
+        position: relative;
+        z-index: 2;
+      }
+      .page-eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--gold);
+        border: 1px solid rgba(232, 201, 154, 0.25);
+        padding: 0.35rem 1rem;
+        border-radius: 50px;
+        display: inline-block;
+        margin-bottom: 1.5rem;
+        animation: fadeUp 0.7s ease both;
+      }
+      .page-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.5rem, 6vw, 5rem);
+        font-weight: 700;
+        line-height: 1.05;
+        animation: fadeUp 0.7s 0.1s ease both;
+      }
+      .page-title em {
+        font-style: italic;
+        color: var(--rose);
+      }
+      .page-sub {
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.45);
+        max-width: 480px;
+        margin: 1.2rem auto 0;
+        line-height: 1.7;
+        font-weight: 300;
+        animation: fadeUp 0.7s 0.2s ease both;
+      }
+
+      /* SECTION */
+      .section-eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 1rem;
+        display: block;
+      }
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        font-weight: 700;
+        line-height: 1.15;
+      }
+      .section-title em {
+        color: var(--rose);
+        font-style: italic;
+      }
+      .section-line {
+        width: 60px;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--rose),
+          transparent
+        );
+        margin: 1.5rem auto 0;
+      }
+      .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+
+      /* ABOUT */
+      .about {
+        padding: 6rem 2rem 8rem;
+        background: linear-gradient(
+          180deg,
+          var(--noir) 0%,
+          #130a11 50%,
+          var(--noir) 100%
+        );
+      }
+      .about-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6rem;
+        align-items: center;
+      }
+      .about-visual {
+        position: relative;
+      }
+      .about-img-main {
+        width: 80%;
+        aspect-ratio: 3/4;
+        object-fit: cover;
+        border-radius: 20px;
+        filter: saturate(0.85);
+      }
+      .about-img-accent {
+        position: absolute;
+        bottom: -2rem;
+        right: -2rem;
+        width: 55%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 16px;
+        border: 4px solid var(--noir);
+        filter: saturate(0.9);
+      }
+      .about-glow {
+        position: absolute;
+        top: 30%;
+        left: -10%;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(
+          circle,
+          rgba(212, 80, 122, 0.25),
+          transparent 70%
+        );
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      .about-text p {
+        color: rgba(255, 255, 255, 0.55);
+        line-height: 1.9;
+        font-weight: 300;
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+      }
+      .about-features {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.2rem;
+        margin-top: 2.5rem;
+      }
+      .about-feat {
+        background: rgba(242, 167, 195, 0.05);
+        border: 1px solid rgba(242, 167, 195, 0.1);
+        border-radius: 14px;
+        padding: 1.2rem;
+      }
+      .feat-icon {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        display: block;
+      }
+      .feat-title {
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: var(--rose);
+        letter-spacing: 0.05em;
+        margin-bottom: 0.2rem;
+      }
+      .feat-desc {
+        font-size: 0.75rem;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      /* TIMELINE */
+      .timeline-section {
+        padding: 6rem 2rem;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .timeline {
+        position: relative;
+        padding-left: 2rem;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 0.5rem;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: linear-gradient(
+          180deg,
+          transparent,
+          var(--rose-deep),
+          transparent
+        );
+      }
+      .tl-item {
+        position: relative;
+        margin-bottom: 3rem;
+      }
+      .tl-dot {
+        position: absolute;
+        left: -1.8rem;
+        top: 0.3rem;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--rose-deep);
+        border: 2px solid var(--noir);
+        box-shadow: 0 0 12px rgba(212, 80, 122, 0.5);
+      }
+      .tl-year {
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 0.4rem;
+      }
+      .tl-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #fff;
+        margin-bottom: 0.5rem;
+      }
+      .tl-desc {
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.5);
+        line-height: 1.7;
+        font-weight: 300;
+      }
+
+      /* TESTIMONIALS */
+      .testimonials {
+        padding: 6rem 2rem;
+        background: rgba(242, 167, 195, 0.02);
+      }
+      .testi-grid {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+      .testi-card {
+        background: linear-gradient(145deg, #1e0e1a, #150c14);
+        border: 1px solid rgba(242, 167, 195, 0.1);
+        border-radius: 18px;
+        padding: 2rem;
+        transition:
+          border-color 0.3s,
+          transform 0.3s;
+      }
+      .testi-card:hover {
+        border-color: rgba(242, 167, 195, 0.25);
+        transform: translateY(-4px);
+      }
+      .testi-quote {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 4rem;
+        color: var(--rose);
+        opacity: 0.3;
+        line-height: 0.8;
+        margin-bottom: 1rem;
+      }
+      .testi-text {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.65);
+        line-height: 1.8;
+        font-weight: 300;
+        margin-bottom: 1.5rem;
+        font-style: italic;
+      }
+      .testi-author {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .testi-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--rose-deep), var(--rose-glow));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.1rem;
+        color: #fff;
+        font-weight: 600;
+      }
+      .testi-name {
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: #fff;
+      }
+      .testi-city {
+        font-size: 0.72rem;
+        color: var(--muted);
+        letter-spacing: 0.1em;
+      }
+      .testi-stars {
+        margin-bottom: 0.3rem;
+        color: var(--gold);
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+      }
+
+      /* FAQ */
+      .faq {
+        padding: 6rem 2rem 8rem;
+        max-width: 780px;
+        margin: 0 auto;
+      }
+      .faq-item {
+        border-bottom: 1px solid rgba(242, 167, 195, 0.1);
+        padding: 1.5rem 0;
+      }
+      .faq-q {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.15rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: rgba(255, 255, 255, 0.85);
+        user-select: none;
+        transition: color 0.3s;
+        gap: 1rem;
+      }
+      .faq-q:hover {
+        color: var(--rose);
+      }
+      .faq-icon {
+        width: 22px;
+        height: 22px;
+        border: 1px solid rgba(242, 167, 195, 0.3);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 0.85rem;
+        color: var(--rose);
+        transition:
+          transform 0.3s,
+          background 0.3s;
+      }
+      .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: var(--rose-deep);
+        border-color: var(--rose-deep);
+        color: #fff;
+      }
+      .faq-a {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.45);
+        line-height: 1.8;
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.4s ease,
+          padding 0.3s;
+        font-weight: 300;
+      }
+      .faq-item.open .faq-a {
+        max-height: 200px;
+        padding-top: 1rem;
+      }
+
+      /* VISI MISI */
+      .visi-misi {
+        padding: 6rem 2rem;
+        background: linear-gradient(180deg, var(--noir), #1a0820, var(--noir));
+      }
+      .visi-misi-inner {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+      .vm-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-top: 1rem;
+      }
+      .vm-card {
+        background: linear-gradient(145deg, #1e0e1a, #150c14);
+        border: 1px solid rgba(242, 167, 195, 0.1);
+        border-radius: 20px;
+        padding: 2.5rem;
+      }
+      .vm-card-icon {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+      }
+      .vm-card-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: var(--rose);
+        margin-bottom: 1rem;
+      }
+      .vm-card ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .vm-card li {
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.55);
+        line-height: 1.6;
+        font-weight: 300;
+        padding-left: 1.2rem;
+        position: relative;
+      }
+      .vm-card li::before {
+        content: "✦";
+        position: absolute;
+        left: 0;
+        color: var(--rose);
+        font-size: 0.6rem;
+        top: 0.25rem;
+      }
+
+      /* FOOTER */
+      footer {
+        border-top: 1px solid rgba(242, 167, 195, 0.1);
+        padding: 3rem 2rem;
+        text-align: center;
+      }
+      .footer-logo {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2rem;
+        color: var(--rose);
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+      .footer-logo span {
+        font-style: italic;
+        color: var(--gold);
+      }
+      .footer-tagline {
+        font-size: 0.75rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 2rem;
+      }
+      .footer-links {
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+      }
+      .footer-links a {
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .footer-links a:hover {
+        color: var(--rose);
+      }
+      .footer-copy {
+        font-size: 0.72rem;
+        color: rgba(255, 255, 255, 0.2);
+        letter-spacing: 0.08em;
+      }
+
+      @media (max-width: 1024px) {
+        .about-inner {
+          grid-template-columns: 1fr;
+          gap: 4rem;
+        }
+        .about-visual {
+          max-width: 500px;
+          margin: 0 auto;
+        }
+        .testi-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .vm-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 768px) {
+        nav {
+          padding: 1rem 1.5rem;
+        }
+        nav.scrolled {
+          padding: 0.9rem 1.5rem;
+        }
+        .nav-links,
+        .nav-cta {
+          display: none;
+        }
+        .nav-toggle {
+          display: flex;
+        }
+        .testi-grid {
+          grid-template-columns: 1fr;
+        }
+        .about-features {
+          grid-template-columns: 1fr;
+        }
+        .about-img-accent {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav id="navbar">
+      <a href="index.html" class="logo">
+        <img src="gambar/logo.png" alt="YaudaCosrent Logo">
+        <span class="logo-text">Yauda<span>CosRent</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="produk.html">Produk</a></li>
+        <li><a href="tentang.html" class="active">Tentang</a></li>
+        <li><a href="testi.html">Testimoni</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+      <a href="produk.html" class="nav-cta">Sewa Sekarang</a>
+      <div class="nav-toggle" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <div class="page-hero-bg"></div>
+      <div class="page-hero-content">
+        <div class="page-eyebrow">✦ Cerita Kami ✦</div>
+        <h1 class="page-title">
+          Tentang <span style="color: var(--rose);">YaudaCosrent</span>
+        </h1>
+        <p class="page-sub">
+          Detail rapi, nyaman dipakai, dan siap menemani setiap eventmu.
+        </p>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="about">
+      <div class="about-inner">
+        <div class="about-visual">
+          <div class="about-glow"></div>
+          <img
+            src="gambar/1.webp"
+            alt="AnimeRent Store"
+            class="about-img-main"
+          />
+    
+        </div>
+        <div class="about-text">
+          <span class="section-eyebrow">✦ Tentang YaudaRentCos ✦</span>
+          <h2
+            class="section-title"
+            style="text-align: left; margin-bottom: 1.5rem"
+          >
+            Platform Sewa Kostum <em>Berkualitas</em> di Indonesia
+          </h2>
+          <p>
+          YaudaRentCos hadir untuk semua penggemar anime dan cosplayer! Menyediakan berbagai kostum anime untuk event, photoshoot, pesta kostum, atau sekadar hobi. Dengan layanan sewa yang mudah, harga terjangkau, serta membantu merasakan pengalaman cosplay yang seru dan nyaman.
+          </p>
+         
+  
+          <div class="about-features">
+            <div class="about-feat">
+              <span class="feat-icon">✨</span>
+              <div class="feat-title">Kostum Premium</div>
+              <div class="feat-desc">
+                Bahan berkualitas, detail akurat, siap pakai
+              </div>
+            </div>
+            <div class="about-feat">
+              <span class="feat-icon">🌸</span>
+              <div class="feat-title">Bersih & Wangi</div>
+              <div class="feat-desc">
+                Dicuci & disterilkan setiap selesai dipakai
+              </div>
+            </div>
+            <div class="about-feat">
+              <span class="feat-icon">🚀</span>
+              <div class="feat-title">Kirim Seluruh Indonesia</div>
+              <div class="feat-desc">Pengiriman cepat ke seluruh Indonesia</div>
+            </div>
+            <div class="about-feat">
+              <span class="feat-icon">💬</span>
+              <div class="feat-title">CS Responsif</div>
+              <div class="feat-desc">Admin siap membantu 07.00–22.00 WIB</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE / SEJARAH -->
+    <section class="timeline-section">
+      <div class="section-header">
+        <span class="section-eyebrow">✦ Perjalanan Kami ✦</span>
+        <h2 class="section-title">Sejarah <em>YaudaRentCos</em></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2023 · Awal Mula</div>
+          <div class="tl-title">YaudaRentCos Didirikan</div>
+          <div class="tl-desc">
+            Didirikan dengan tujuan menyediakan kostum anime yang berkualitas dan terjangkau bagi para penggemar cosplay.
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2024 </div>
+          <div class="tl-desc">
+           Mulai menambah koleksi karakter anime populer dan memperluas promosi melalui media sosial.
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2025</div>
+          <div class="tl-desc">
+           Meningkatkan kualitas pelayanan serta menyediakan aksesoris dan wig agar tampilan cosplay semakin maksimal.
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2026 </div>
+          <div class="tl-desc">
+           Terus berkembang dengan memperluas koleksi dan meningkatkan kepuasan pelanggan.
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISI & MISI -->
+    <section class="visi-misi">
+      <div class="visi-misi-inner">
+        <div class="section-header">
+          <span class="section-eyebrow">✦ Nilai Kami ✦</span>
+          <h2 class="section-title">Visi & <em>Misi</em></h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="vm-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+          <div class="vm-card">
+
+            <div class="vm-card-title">Visi</div>
+            <ul>
+              <li>
+                Menjadi penyedia kostum anime yang terpercaya dan diminati oleh para penggemar cosplay.
+              </li>
+            </ul>
+          </div>
+          <div class="vm-card">
+            <div class="vm-card-title">Misi</div>
+            <ul>
+              <li>Menyediakan kostum anime yang berkualitas dan detail</li>
+              <li>Memberikan pelayanan yang ramah</li>
+              <li>Menawarkan harga yang terjangkau</li>
+            </ul>
+          </div>
+          <div class="vm-card">
+            <div class="vm-card-title">Tujuan</div>
+            <ul>
+              <li>
+                Memberikan kemudahan bagi pelanggan dengan budget yang terbatas untuk menggunakan kostum anime pilihan mereka.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  
+    <!-- FILOSOFI LOGO -->
+    <section style="padding: 6rem 2rem; background: rgba(242, 167, 195, 0.02);">
+      <div class="section-header">
+        <span class="section-eyebrow">✦ Filosofi Logo ✦</span>
+        <h2 class="section-title">Makna di Balik <em>Logo</em> Kami</h2>
+        <div class="section-line"></div>
+      </div>
+      <div style="max-width: 900px; margin: 0 auto;">
+        <div style="text-align: center; margin-bottom: 3rem;">
+          <img src="gambar/logo.png" alt="YaudaCosrent Logo" style="width: 350px; height: auto; margin-bottom: 2rem;" />
+        </div>
+        <div style="background: linear-gradient(145deg, #1e0e1a, #150c14); border: 1px solid rgba(242, 167, 195, 0.1); border-radius: 20px; padding: 2.5rem;">
+          <p style="color: rgba(255, 255, 255, 0.65); line-height: 1.8; font-weight: 300; font-size: 0.95rem; margin-bottom: 1.5rem;">
+            YaudaCosrent hadir sebagai teman setia para cosplayer, yang mendukung kreativitas, ekspresi diri, dan kecintaan terhadap dunia anime.
+          </p>
+          <p style="color: rgba(255, 255, 255, 0.65); line-height: 1.8; font-weight: 300; font-size: 0.95rem;">
+            Logo ini merepresentasikan solusi cerdas bagi cosplayer yang ingin tampil maksimal, estetik, dan percaya diri tanpa harus membeli kostum mahal.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+      <div class="section-header">
+        <span class="section-eyebrow">✦ FAQ ✦</span>
+        <h2 class="section-title">Pertanyaan yang <em>Sering Ditanya</em></h2>
+        <div class="section-line"></div>
+      </div>
+      <div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            Kostumnya ready ga?
+            <div class="faq-icon">+</div>
+          </div>
+          <div class="faq-a">
+            Sebagian besar kostum yang ada di katalog ready, tapi stok bisa
+            berubah cepat saat musim event. Untuk memastikan ketersediaan,
+            langsung chat admin lewat WhatsApp ya.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            Ukurannya ada apa aja?
+            <div class="faq-icon">+</div>
+          </div>
+          <div class="faq-a">
+            Tersedia berbagai size dari S sampai XXL (tergantung karakter).
+            Supaya pas di badan, kirim tinggi dan berat badanmu ke admin, nanti
+            kami bantu rekomendasikan ukuran terbaik.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            Kalau kostum yang aku cari tidak ada di katalog, bisa request?
+            <div class="faq-icon">+</div>
+          </div>
+          <div class="faq-a">
+            Bisa. Kamu tetap bisa request karakter yang belum ada di katalog.
+            Kirim referensi kostum ke admin, nanti kami cek ketersediaan atau
+            opsi pre-order/custom beserta estimasi waktunya.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-logo">Yauda<span>CosRent</span></div>
+      <div class="footer-tagline">Premium Anime Costume Rental · Est. 2023</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a><a href="produk.html">Produk</a
+        ><a href="tentang.html">Tentang</a><a href="testi.html">Testimoni</a
+        ><a href="kontak.html">Kontak</a>
+      </div>
+      <div class="footer-copy">
+        © 2026 YaudaRentCos. All Rights Reserved.
+      </div>
+    </footer>
+
+    <script>
+      window.addEventListener("scroll", () =>
+        document
+          .getElementById("navbar")
+          .classList.toggle("scrolled", scrollY > 50),
+      );
+      function toggleFaq(el) {
+        const item = el.closest(".faq-item");
+        const isOpen = item.classList.contains("open");
+        document
+          .querySelectorAll(".faq-item")
+          .forEach((i) => i.classList.remove("open"));
+        if (!isOpen) item.classList.add("open");
+      }
+      let navOpen = false;
+      function toggleNav() {
+        navOpen = !navOpen;
+        const l = document.querySelector(".nav-links"),
+          c = document.querySelector(".nav-cta");
+        if (navOpen) {
+          l.style.cssText =
+            "display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:rgba(15,8,16,.98);padding:2rem;gap:1.5rem;border-bottom:1px solid rgba(242,167,195,.1);";
+          c.style.cssText =
+            "display:block;text-align:center;padding:1rem 2rem;";
+        } else {
+          l.style.cssText = "display:none;";
+          c.style.cssText = "display:none;";
+        }
+      }
+    </script>
+  </body>
+</html>
